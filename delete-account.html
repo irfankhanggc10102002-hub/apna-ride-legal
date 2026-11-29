@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Delete your account - ApnaRide</title>
+<style>:root{--bg:#fff;--fg:#1a1a1a;--mut:#555;--ln:#ccc;--ac:#5b4fe5}@media(prefers-color-scheme:dark){:root{--bg:#121212;--fg:#eee;--mut:#aaa;--ln:#444}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px}
+label{display:block;margin-top:14px;font-weight:600}input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+button{margin-top:18px;padding:12px 20px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer}.m{color:var(--mut);font-size:.92rem}#msg{margin-top:16px;font-weight:600}</style></head><body>
+<h1>Delete your ApnaRide account</h1>
+<p>Use this form to request deletion of your <b>ApnaRide (customer)</b> or <b>ApnaRide Driver</b> account and its personal data. You can also do it in the app: <b>Settings &rarr; Delete Account</b>.</p>
+<p class="m"><b>What happens:</b> after we verify your identity, your account is locked. Your name, phone number, email, photos and documents are permanently deleted after 30 days (you can ask us to restore the account within this period). Ride and payment records required by law are kept without your personal details.</p>
+<label for="t">I am a</label><select id="t"><option value="customer">Customer (rider)</option><option value="driver">Driver</option></select>
+<label for="p">Registered mobile number</label><input id="p" type="tel" inputmode="numeric" maxlength="14" placeholder="10-digit mobile number">
+<label for="n">Name (optional)</label><input id="n" maxlength="80">
+<label for="r">Reason (optional)</label><textarea id="r" rows="3" maxlength="300"></textarea>
+<button id="go">Submit deletion request</button><div id="msg" role="status"></div>
+<p class="m">Support: apnaridepartner@gmail.com</p>
+<script>
+document.getElementById("go").onclick=async()=>{const m=document.getElementById("msg");m.textContent="Sending...";
+try{const r=await fetch("https://admin-panel-hub-ls66.onrender.com/api/account-deletion/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:t.value,phone:p.value,name:n.value,reason:r_.value})});
+const d=await r.json();m.textContent=d.message||"Done";}catch(e){m.textContent="Network error. Please try again.";}};
+const r_=document.getElementById("r");
+</script></body></html>
