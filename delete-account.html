@@ -13,8 +13,9 @@ button{margin-top:18px;padding:12px 20px;border:0;border-radius:8px;background:v
 <button id="go">Submit deletion request</button><div id="msg" role="status"></div>
 <p class="m">Support: apnaridepartner@gmail.com</p>
 <script>
-document.getElementById("go").onclick=async()=>{const m=document.getElementById("msg");m.textContent="Sending...";
-try{const r=await fetch("https://admin-panel-hub-ls66.onrender.com/api/account-deletion/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:t.value,phone:p.value,name:n.value,reason:r_.value})});
+const API_BASE="https://admin-panel-hub-1t0i.onrender.com";   // server ka URL badle to yahan badlo
+document.getElementById("go").onclick=async()=>{const m=document.getElementById("msg");m.textContent="Sending... (server ko jagne mein 1 minute lag sakta hai)";
+try{const r=await fetch(API_BASE+"/api/account-deletion/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:t.value,phone:p.value,name:n.value,reason:r_.value})});
 const d=await r.json();m.textContent=d.message||"Done";}catch(e){m.textContent="Network error. Please try again.";}};
 const r_=document.getElementById("r");
 </script></body></html>
